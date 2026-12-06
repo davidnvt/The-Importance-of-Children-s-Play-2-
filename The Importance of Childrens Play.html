@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Importance of Children’s Play | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p strong { font-weight: 700; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+    .notes-box .gap { text-indent: 0; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+    .notes-box ul.sub { margin-left: 18px; }
+    .notes-box ul.sub li::before { content: "–"; }
+    .reading-panel p.footnote { font-size: 13px; color: #555; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>The Importance of Children’s Play</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="v b1" data-word="brick by brick" data-level="b1">Brick by brick</span>, six-year-old Alice is building a <span class="v b1" data-word="magical" data-level="b1">magical</span> kingdom. <span class="v b1" data-word="imagining" data-level="b1">Imagining</span> <span class="v b1" data-word="fairy-tale" data-level="b1">fairy-tale</span> <span class="v b2" data-word="turret" data-level="b2">turrets</span> and <span class="v b1" data-word="fire-breathing" data-level="b1">fire-breathing</span> <span class="v b1" data-word="dragon" data-level="b1">dragons</span>, <span class="v b1" data-word="wicked" data-level="b1">wicked</span> <span class="v b1" data-word="witches" data-level="b1">witches</span> and gallant heroes, she’s creating an <span class="v b2" data-word="enchanting" data-level="b2">enchanting</span> world. Although she isn’t aware of it, this <span class="v b1" data-word="fantasy" data-level="b1">fantasy</span> is helping her take her first steps towards her <span class="v b2" data-word="capacity" data-level="b2">capacity</span> for creativity and so it will have important <span class="v c1" data-word="repercussions" data-level="c1">repercussions</span> in her adult life.</p>
+        <p>Minutes later, Alice has <span class="v b2" data-word="abandoned" data-level="b2">abandoned</span> the kingdom <span class="v b2" data-word="in favour of" data-level="b2">in favour of</span> playing schools with her younger brother. When she <span class="v b2" data-word="bosses him around" data-level="b2">bosses him around</span> as his ‘teacher’, she’s practising how to <span class="v b2" data-word="regulate" data-level="b2">regulate</span> her emotions through <span class="v b2" data-word="pretence" data-level="b2">pretence</span>. Later on, when they tire of this and <span class="v b2" data-word="settle down" data-level="b2">settle down</span> with a board game, she’s learning about the need to follow rules and <span class="v b1" data-word="take turns" data-level="b1">take turns</span> with a partner.</p>
+        <p>‘Play in all its rich variety is one of the highest achievements of the human species,’ says Dr David Whitebread from the Faculty of Education at the University of Cambridge, UK. ‘It <span class="v b2" data-word="underpins" data-level="b2">underpins</span> how we develop as <span class="v b2" data-word="intellectual" data-level="b2">intellectual</span>, problem-solving adults and is crucial to our success as a highly <span class="v b2" data-word="adaptable" data-level="b2">adaptable</span> species.’</p>
+        <p>Recognising the importance of play is not new: over two <span class="v b2" data-word="millennia" data-level="b2">millennia</span> ago, the <span class="v b2" data-word="Greek" data-level="b2">Greek</span> philosopher Plato <span class="v c1" data-word="extolled" data-level="c1">extolled</span> its <span class="v c1" data-word="virtues" data-level="c1">virtues</span> as a means of developing skills for adult life, and ideas about play-based learning have been developing since the 19th century.</p>
+        <p>But we live in changing times, and Whitebread is <span class="v b2" data-word="mindful" data-level="b2">mindful</span> of a worldwide <span class="v b2" data-word="decline" data-level="b2">decline</span> in play, pointing out that over half the people in the world now live in cities. ‘The opportunities for free play, which I experienced almost every day of my childhood, are becoming increasingly <span class="v c1" data-word="scarce" data-level="c1">scarce</span>,’ he says. Outdoor play is <span class="v c1" data-word="curtailed" data-level="c1">curtailed</span> by <span class="v b2" data-word="perceptions" data-level="b2">perceptions</span> of risk to do with traffic, as well as parents’ increased wish to protect their children from being the <span class="v b2" data-word="victims" data-level="b2">victims</span> of crime, and by the <span class="v b2" data-word="emphasis" data-level="b2">emphasis</span> on ‘earlier is better’ which is leading to greater <span class="v b2" data-word="competition" data-level="b2">competition</span> in academic learning and schools.</p>
+        <p>International <span class="v b2" data-word="bodies" data-level="b2">bodies</span> like the United Nations and the European Union have begun to develop <span class="v b2" data-word="policies" data-level="b2">policies</span> concerned with children’s right to play, and to consider <span class="v c1" data-word="implications" data-level="c1">implications</span> for leisure facilities and educational programmes. But what they often <span class="v b2" data-word="lack" data-level="b2">lack</span> is the <span class="v b2" data-word="evidence" data-level="b2">evidence</span> to base policies on.</p>
+        <p>‘The type of play we are interested in is <span class="v c1" data-word="child-initiated" data-level="c1">child-initiated</span>, <span class="v c1" data-word="spontaneous" data-level="c1">spontaneous</span> and unpredictable – but, as soon as you ask a five-year-old “to play”, then you as the researcher have <span class="v b2" data-word="intervened" data-level="b2">intervened</span>,’ explains Dr Sara Baker. ‘And we want to know what the long-term impact of play is. It’s a real challenge.’</p>
+        <p>Dr Jenny Gibson agrees, pointing out that although some of the steps in the <span class="v b2" data-word="puzzle" data-level="b2">puzzle</span> of how and why play is important have been looked at, there is very little data on the impact it has on the child’s later life.</p>
+        <p>Now, thanks to the university’s new Centre for Research on Play in Education, Development and Learning (PEDAL), Whitebread, Baker, Gibson and a team of researchers hope to provide evidence on the role played by play in how a child develops.</p>
+        <p>‘A strong possibility is that play supports the early development of children’s self control,’ explains Baker. ‘This is our ability to develop awareness of our own thinking processes – it influences how effectively we go about <span class="v b2" data-word="undertaking" data-level="b2">undertaking</span> challenging activities.’</p>
+        <p>In a study <span class="v b2" data-word="carried out" data-level="b2">carried out</span> by Baker with <span class="v b2" data-word="toddlers" data-level="b2">toddlers</span> and young pre-schoolers, she found that children with greater self-control solved problems more quickly when exploring an unfamiliar <span class="v b2" data-word="set-up" data-level="b2">set-up</span> requiring scientific reasoning. ‘This <span class="v b1" data-word="sort" data-level="b1">sort</span> of evidence makes us think that giving children the chance to play will make them more successful problem solvers in the long run.’</p>
+        <p>If playful experiences do <span class="v c1" data-word="facilitate" data-level="c1">facilitate</span> this aspect of development, say the researchers, it could be extremely significant for educational practices, because the ability to <span class="v b2" data-word="self regulate" data-level="b2">self regulate</span> has been shown to be a key <span class="v b2" data-word="predictor" data-level="b2">predictor</span> of <span class="v b2" data-word="academic performance" data-level="b2">academic performance</span>.</p>
+        <p>Gibson adds: ‘Playful behaviour is also an important <span class="v b2" data-word="indicator" data-level="b2">indicator</span> of healthy social and emotional development. In my <span class="v b2" data-word="previous" data-level="b2">previous</span> research, I <span class="v b2" data-word="investigated" data-level="b2">investigated</span> how <span class="v b2" data-word="observing" data-level="b2">observing</span> children at play can give us important <span class="v b2" data-word="clues" data-level="b2">clues</span> about their well-being and can even be useful in the <span class="v c1" data-word="diagnosis" data-level="c1">diagnosis</span> of <span class="v c2" data-word="neurodevelopmental" data-level="c2">neurodevelopmental</span> <span class="v c1" data-word="disorders" data-level="c1">disorders</span> like <span class="v c1" data-word="autism" data-level="c1">autism</span>.</p>
+        <p>Whitebread’s recent research has involved developing a play-based approach to supporting children’s writing. ‘Many primary school children find writing difficult, but we showed in a previous study that a playful <span class="v b2" data-word="stimulus" data-level="b2">stimulus</span> was far more effective than an <span class="v b2" data-word="instructional" data-level="b2">instructional</span> one.’ Children wrote longer and better-structured stories when they first played with <span class="v b1" data-word="dolls" data-level="b1">dolls</span> <span class="v b2" data-word="representing" data-level="b2">representing</span> <span class="v b2" data-word="characters" data-level="b2">characters</span> in the story. In the latest study, children first created their story with Lego *, with similar results. ‘Many teachers commented that they had always previously had children saying they didn’t know what to write about. With the Lego building, however, not a single child said this through the whole year of the project.’</p>
+        <p>Whitebread, who directs PEDAL, trained as a primary school teacher in the early 1970s, when, as he describes, ‘the teaching of young children was largely a quiet backwater, untroubled by any serious intellectual debate or <span class="v c1" data-word="controversy" data-level="c1">controversy</span>.’ Now, the <span class="v b2" data-word="landscape" data-level="b2">landscape</span> is very different, with hotly debated topics such as school starting age.</p>
+        <p>‘Somehow the importance of play has been lost in recent decades. It’s regarded as something <span class="v b2" data-word="trivial" data-level="b2">trivial</span>, or even as something negative that <span class="v b2" data-word="contrasts" data-level="b2">contrasts</span> with “work”. Let’s not lose <span class="v b1" data-word="sight" data-level="b1">sight</span> of its benefits, and the <span class="v b2" data-word="fundamental" data-level="b2">fundamental</span> contributions it makes to human achievements in the arts, sciences and technology. Let’s make sure children have a rich diet of play experiences.’</p>
+        <p class="footnote">* Lego: coloured plastic building blocks and other pieces that can be joined together</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: ["creativity"], q2: ["rules"], q3: ["cities"], q4: ["traffic"], q5: ["crime"],
+        q6: ["competition"], q7: ["evidence"], q8: ["life"],
+        q9: "TRUE", q10: "TRUE", q11: "NOT GIVEN", q12: "FALSE", q13: "TRUE"
+    };
+    const ANS_DISPLAY = {};
+
+    const tfStatements = {
+        9: "Children with good self-control are known to be likely to do well at school later on.",
+        10: "The way a child plays may provide information about possible medical problems.",
+        11: "Playing with dolls was found to benefit girls’ writing more than boys’ writing.",
+        12: "Children had problems thinking up ideas when they first created the story with Lego.",
+        13: "People nowadays regard children’s play as less significant than they did in the past."
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "building a ‘magical kingdom’ <b>may help develop</b> ______",
+            loc: "Đoạn 1, câu 1 và câu 3",
+            quote: "Brick by brick, six-year-old Alice is building a <b>magical kingdom</b>. ... this fantasy is <b>helping her take her first steps towards her capacity for creativity</b>...",
+            vi: "\"may help develop\" ứng với \"helping her take her first steps towards\" (giúp bé bước những bước đầu tiên tới). Thứ được phát triển là khả năng sáng tạo: <b>creativity</b>.",
+            tip: "Không điền \"capacity\": đề cần danh từ chỉ kỹ năng được phát triển, và ONE WORD ONLY nên không được ghi \"capacity for creativity\"."
+        },
+        2: {
+            kw: "<b>board games</b> involve ______ and <b>turn-taking</b>",
+            loc: "Đoạn 2, câu 3",
+            quote: "Later on, when they tire of this and settle down with a <b>board game</b>, she’s learning about the need to <b>follow rules</b> and <b>take turns</b> with a partner.",
+            vi: "\"turn-taking\" = \"take turns\" (thay phiên nhau). Thứ còn lại trẻ học được khi chơi cờ bàn là tuân theo luật chơi: <b>rules</b>.",
+            tip: "Dùng phần đề đã cho (\"turn-taking\") để định vị, rồi lấy từ đứng cạnh nó trong bài."
+        },
+        3: {
+            kw: "<b>populations of</b> ______ <b>have grown</b>",
+            loc: "Đoạn 5, câu 1",
+            quote: "But we live in changing times, and Whitebread is mindful of a worldwide decline in play, pointing out that <b>over half the people in the world now live in cities</b>.",
+            vi: "\"populations of ___ have grown\" ứng với việc hơn một nửa dân số thế giới hiện sống ở thành phố. Đáp án: <b>cities</b>.",
+            tip: "Viết số nhiều \"cities\" như trong bài."
+        },
+        4: {
+            kw: "opportunities for free play are <b>limited</b> due to: <b>fear of</b> ______",
+            loc: "Đoạn 5, câu 3",
+            quote: "Outdoor play is <b>curtailed</b> by <b>perceptions of risk to do with traffic</b>, as well as parents’ increased wish to protect their children from being the victims of crime...",
+            vi: "\"limited\" = \"curtailed\" (bị cắt giảm). \"fear of\" ứng với \"perceptions of risk\" (nhận thức về rủi ro). Nỗi lo thứ nhất là <b>traffic</b> (giao thông).",
+            tip: "Câu 4 và câu 5 đều bắt đầu bằng \"fear of\", nên viết \"traffic\" và \"crime\" theo thứ tự nào cũng được chấm đúng."
+        },
+        5: {
+            kw: "opportunities for free play are limited due to: <b>fear of</b> ______",
+            loc: "Đoạn 5, câu 3",
+            quote: "...as well as parents’ increased wish to <b>protect their children from being the victims of crime</b>...",
+            vi: "\"fear of\" ứng với mong muốn bảo vệ con khỏi trở thành nạn nhân của tội phạm. Đáp án: <b>crime</b>.",
+            tip: "Không điền \"victims\": cha mẹ sợ tội phạm, còn \"victims\" là người bị hại."
+        },
+        6: {
+            kw: "<b>increased</b> ______ <b>in schools</b>",
+            loc: "Đoạn 5, câu 3",
+            quote: "...and by the emphasis on ‘earlier is better’ which is leading to <b>greater competition in academic learning and schools</b>.",
+            vi: "\"increased\" = \"greater\". \"in schools\" = \"in academic learning and schools\". Đáp án: <b>competition</b> (sự cạnh tranh).",
+            tip: "Không điền \"emphasis\": đó là nguyên nhân (việc đề cao học sớm), còn thứ tăng lên ở trường là sự cạnh tranh."
+        },
+        7: {
+            kw: "it is <b>difficult to find</b> ______ <b>to support new policies</b>",
+            loc: "Đoạn 6, câu 2",
+            quote: "But what they often <b>lack</b> is <b>the evidence to base policies on</b>.",
+            vi: "\"difficult to find\" ứng với \"lack\" (thiếu). \"to support new policies\" = \"to base policies on\" (làm cơ sở cho chính sách). Đáp án: <b>evidence</b> (bằng chứng).",
+            tip: ""
+        },
+        8: {
+            kw: "the impact of play on <b>the rest of the child’s</b> ______",
+            loc: "Đoạn 8",
+            quote: "...there is very little data on <b>the impact it has on the child’s later life</b>.",
+            vi: "\"the rest of the child’s ___\" = \"the child’s later life\" (quãng đời sau này của trẻ). Chỉ được một từ, nên đáp án là <b>life</b>.",
+            tip: "Không ghi \"later life\" vì vượt quá ONE WORD ONLY, và \"the rest of\" đã thay cho \"later\". Đoạn 7 cũng có ý tương tự (\"the long-term impact of play\")."
+        },
+        9: {
+            kw: "Children with good <b>self-control</b> are <b>known to be likely to do well at school</b> later on.",
+            loc: "Đoạn 12",
+            quote: "...the ability to <b>self regulate</b> has been <b>shown to be a key predictor of academic performance</b>.",
+            vi: "\"self-control\" = \"self regulate\" (tự điều chỉnh bản thân; đoạn 10 cũng dùng \"self control\"). \"are known to\" = \"has been shown to\" (đã được chứng minh). \"likely to do well at school\" = \"a key predictor of academic performance\" (yếu tố dự báo quan trọng cho thành tích học tập). Đáp án: <b>TRUE</b>.",
+            tip: "Đầu đoạn 12 có \"If\" (giả định), nhưng vế \"has been shown to be\" là một điều đã được chứng minh."
+        },
+        10: {
+            kw: "The way a child plays may provide information about possible <b>medical problems</b>.",
+            loc: "Đoạn 13",
+            quote: "...<b>observing children at play</b> can give us important clues about their well-being and can even be <b>useful in the diagnosis of neurodevelopmental disorders like autism</b>.",
+            vi: "\"the way a child plays\" ứng với \"observing children at play\". \"provide information\" ứng với \"give us important clues\" và \"useful in the diagnosis\". \"medical problems\" ứng với \"neurodevelopmental disorders like autism\" (các rối loạn phát triển thần kinh như tự kỷ). Đáp án: <b>TRUE</b>.",
+            tip: "\"may\" trong đề khớp với \"can\" trong bài: cả hai đều nói về khả năng."
+        },
+        11: {
+            kw: "Playing with dolls ... benefit <b>girls’ writing more than boys’</b>",
+            loc: "Đoạn 14, câu 3",
+            quote: "<b>Children</b> wrote longer and better-structured stories when they first <b>played with dolls</b> representing characters in the story.",
+            vi: "Bài chỉ nói chung là <b>children</b> (trẻ em) viết truyện dài hơn, bố cục tốt hơn sau khi chơi búp bê. Bài không so sánh bé gái với bé trai. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Đề thêm một phép so sánh (girls và boys) mà bài không có. Đây là dạng NOT GIVEN rất hay gặp."
+        },
+        12: {
+            kw: "Children <b>had problems thinking up ideas</b> when they first created the story with Lego.",
+            loc: "Đoạn 14, câu cuối",
+            quote: "‘Many teachers commented that they had always previously had children saying <b>they didn't know what to write about</b>. <b>With the Lego building, however, not a single child said this</b> through the whole year of the project.’",
+            vi: "\"had problems thinking up ideas\" ứng với \"didn't know what to write about\" (không biết viết về gì). Nhưng với Lego, <b>không một em nào</b> nói như vậy. Đề nói ngược lại với bài. Đáp án: <b>FALSE</b>.",
+            tip: "Từ \"however\" báo hiệu sự đối lập: trước đây trẻ hay bí ý tưởng, còn khi chơi Lego thì không."
+        },
+        13: {
+            kw: "People <b>nowadays</b> regard children’s play as <b>less significant</b> than they did <b>in the past</b>.",
+            loc: "Đoạn 16, câu 1 và câu 2",
+            quote: "‘Somehow <b>the importance of play has been lost in recent decades</b>. It’s regarded as something <b>trivial</b>, or even as something negative that contrasts with “work”.’",
+            vi: "\"less significant than in the past\" ứng với \"the importance of play has been lost in recent decades\" (tầm quan trọng của việc chơi đã bị đánh mất trong những thập kỷ gần đây). \"nowadays\" ứng với \"It’s regarded as something trivial\" (bây giờ bị coi là tầm thường). Đáp án: <b>TRUE</b>.",
+            tip: "Thì hiện tại hoàn thành \"has been lost\" cho thấy sự thay đổi từ quá khứ đến nay, khớp với phép so sánh \"than they did in the past\"."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 8 ? 'gap' : 'tf';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.;:!?'"’]/g, '').replace(/(\d),(\d)/g, '$1$2');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'tf') return user[`q${n}`] === CORRECT[`q${n}`];
+        // Câu 4 và 5 (cùng là "fear of ...") chấp nhận đổi thứ tự, nhưng không tính trùng
+        if (n === 4 || n === 5) {
+            const v = norm(user[`q${n}`]), other = norm(user[`q${n === 4 ? 5 : 4}`]);
+            const own = CORRECT[`q${n}`][0];
+            return ['traffic', 'crime'].includes(v) && (v === own || v !== other);
+        }
+        return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const yours = raw ? esc(raw) : "(bỏ trống)";
+        const key = CORRECT['q' + n];
+        const ans = ANS_DISPLAY[n] || (Array.isArray(key) ? key[0] : key);
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${yours}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = (n, w) => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${w ? `style="width:${w}px"` : ''} ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-gap">
+            <h2>Questions 1–8</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 1–8 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>Children’s play</h3>
+                <h4>Uses of children’s play</h4>
+                <ul>
+                    <li>building a ‘magical kingdom’ may help develop ${gapInput(1)}</li>
+                    <li>board games involve ${gapInput(2)} and turn-taking</li>
+                </ul>
+                <h4>Recent changes affecting children’s play</h4>
+                <ul>
+                    <li>populations of ${gapInput(3)} have grown</li>
+                    <li>opportunities for free play are limited due to
+                        <ul class="sub">
+                            <li>fear of ${gapInput(4)}</li>
+                            <li>fear of ${gapInput(5)}</li>
+                            <li>increased ${gapInput(6)} in schools</li>
+                        </ul>
+                    </li>
+                </ul>
+                <h4>International policies on children’s play</h4>
+                <ul>
+                    <li>it is difficult to find ${gapInput(7)} to support new policies</li>
+                    <li>research needs to study the impact of play on the rest of the child’s ${gapInput(8)}</li>
+                </ul>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 1–8</div>
+            ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-tf">
+            <h2>Questions 9–13</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in the reading passage?</p>
+                <p>In boxes 9–13 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 9; n <= 13; n++) {
+            const sel = user[`q${n}`];
+            html += `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${tfStatements[n]}</div>
+                <div class="tf-options">
+                    ${["TRUE", "FALSE", "NOT GIVEN"].map(v => `
+                    <label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${v}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+        }
+        html += `</div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Ô điền từ (1–8)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        // Radio (9–13)
+        for (let n = 9; n <= 13; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                document.querySelectorAll('.tf-item').forEach(it => it.classList.toggle('active', it.id === `q-${n}`));
+                updateNav();
+            }));
+        }
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'tf') {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        document.getElementById('gapExpTitle').classList.add('show');
+        document.querySelectorAll('.tf-item.active').forEach(it => it.classList.remove('active'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "brick by brick", lvl: "b1", en: "gradually, step by step", vn: "Từng viên gạch, từng bước", syn: "step by step, gradually", ipa: "phrase" },
+        { w: "magical", lvl: "b1", en: "like magic; enchanting", vn: "Kỳ diệu, huyền ảo", syn: "enchanted, mystical", ipa: "/ˈmædʒ.ɪ.kəl/" },
+        { w: "imagining", lvl: "b1", en: "forming a mental picture", vn: "Tưởng tượng", syn: "visualizing, picturing", ipa: "/ɪˈmædʒ.ɪ.nɪŋ/" },
+        { w: "fairy-tale", lvl: "b1", en: "story about magical creatures", vn: "Chuyện cổ tích", syn: "folk tale, fantasy", ipa: "phrase" },
+        { w: "turret", lvl: "b2", en: "small tower on a building", vn: "Tháp nhỏ", syn: "tower, spire", ipa: "/ˈtʌr.ɪt/" },
+        { w: "fire-breathing", lvl: "b1", en: "breathing fire (mythical)", vn: "Phun lửa", syn: "flame-throwing", ipa: "phrase" },
+        { w: "dragon", lvl: "b1", en: "mythical reptile", vn: "Rồng", syn: "serpent, wyrm", ipa: "/ˈdræɡ.ən/" },
+        { w: "wicked", lvl: "b1", en: "evil or morally bad", vn: "Xấu xa, độc ác", syn: "evil, villainous", ipa: "/ˈwɪk.ɪd/" },
+        { w: "witches", lvl: "b1", en: "women with magical powers", vn: "Phù thủy", syn: "sorceresses, enchantresses", ipa: "/ˈwɪtʃ.ɪz/" },
+        { w: "enchanting", lvl: "b2", en: "delightfully charming", vn: "Mê hoặc, quyến rũ", syn: "captivating, magical", ipa: "/ɪnˈtʃɑːn.tɪŋ/" },
+        { w: "fantasy", lvl: "b1", en: "imagination, daydream", vn: "Ảo tưởng, trí tưởng tượng", syn: "dream, illusion", ipa: "/ˈfæn.tə.si/" },
+        { w: "abandoned", lvl: "b2", en: "left behind, given up", vn: "Bỏ rơi, từ bỏ", syn: "deserted, relinquished", ipa: "/əˈbæn.dənd/" },
+        { w: "in favour of", lvl: "b2", en: "choosing instead", vn: "Thay vì, ủng hộ", syn: "in preference to", ipa: "phrase" },
+        { w: "pretence", lvl: "b2", en: "act of pretending", vn: "Sự giả vờ", syn: "make-believe, simulation", ipa: "/prɪˈtens/" },
+        { w: "millennia", lvl: "b2", en: "thousands of years", vn: "Hàng thiên niên kỷ", syn: "thousands of years", ipa: "/mɪˈlen.i.ə/" },
+        { w: "Greek", lvl: "b2", en: "from Greece", vn: "Hy Lạp", syn: "Hellenic", ipa: "/ɡriːk/" },
+        { w: "mindful", lvl: "b2", en: "aware, conscious", vn: "Chú ý, quan tâm", syn: "aware, attentive", ipa: "/ˈmaɪnd.fəl/" },
+        { w: "victims", lvl: "b2", en: "people harmed by something", vn: "Nạn nhân", syn: "sufferers, casualties", ipa: "/ˈvɪk.tɪmz/" },
+        { w: "emphasis", lvl: "b2", en: "special importance", vn: "Sự nhấn mạnh", syn: "stress, priority", ipa: "/ˈem.fə.sɪs/" },
+        { w: "competition", lvl: "b2", en: "rivalry", vn: "Cạnh tranh", syn: "contest, rivalry", ipa: "/ˌkɒm.pəˈtɪʃ.ən/" },
+        { w: "bodies", lvl: "b2", en: "organizations", vn: "Tổ chức", syn: "organizations, groups", ipa: "/ˈbɒd.iz/" },
+        { w: "policies", lvl: "b2", en: "plans or rules", vn: "Chính sách", syn: "strategies, guidelines", ipa: "/ˈpɒl.ə.siz/" },
+        { w: "lack", lvl: "b2", en: "absence, shortage", vn: "Thiếu", syn: "deficit, scarcity", ipa: "/læk/" },
+        { w: "child-initiated", lvl: "c1", en: "started by the child", vn: "Do trẻ khởi xướng", syn: "self-directed, child-led", ipa: "phrase" },
+        { w: "puzzle", lvl: "b2", en: "mystery, problem", vn: "Câu đố, điều bí ẩn", syn: "mystery, enigma", ipa: "/ˈpʌz.əl/" },
+        { w: "undertaking", lvl: "b2", en: "taking on a task", vn: "Đảm nhận, thực hiện", syn: "tackling, engaging in", ipa: "/ˌʌn.dəˈteɪ.kɪŋ/" },
+        { w: "carried out", lvl: "b2", en: "performed, conducted", vn: "Tiến hành, thực hiện", syn: "conducted, executed", ipa: "phrase" },
+        { w: "toddlers", lvl: "b2", en: "young children learning to walk", vn: "Trẻ mới biết đi", syn: "youngsters, tots", ipa: "/ˈtɒd.ləz/" },
+        { w: "set-up", lvl: "b2", en: "arrangement, configuration", vn: "Cách bố trí, thiết lập", syn: "arrangement, system", ipa: "/ˈset.ʌp/" },
+        { w: "sort", lvl: "b1", en: "type, kind", vn: "Loại", syn: "type, variety", ipa: "/sɔːt/" },
+        { w: "self regulate", lvl: "b2", en: "control oneself", vn: "Tự điều chỉnh", syn: "self-control, manage oneself", ipa: "phrase" },
+        { w: "predictor", lvl: "b2", en: "something that indicates future outcome", vn: "Yếu tố dự báo", syn: "indicator, forecaster", ipa: "/prɪˈdɪk.tər/" },
+        { w: "previous", lvl: "b2", en: "earlier, prior", vn: "Trước đó", syn: "prior, former", ipa: "/ˈpriː.vi.əs/" },
+        { w: "investigated", lvl: "b2", en: "examined systematically", vn: "Điều tra, nghiên cứu", syn: "examined, explored", ipa: "/ɪnˈves.tɪ.ɡeɪ.tɪd/" },
+        { w: "observing", lvl: "b2", en: "watching carefully", vn: "Quan sát", syn: "watching, monitoring", ipa: "/əbˈzɜː.vɪŋ/" },
+        { w: "clues", lvl: "b2", en: "hints, pieces of evidence", vn: "Manh mối", syn: "hints, indicators", ipa: "/kluːz/" },
+        { w: "diagnosis", lvl: "c1", en: "identification of a condition", vn: "Chẩn đoán", syn: "identification, analysis", ipa: "/ˌdaɪ.əɡˈnəʊ.sɪs/" },
+        { w: "dolls", lvl: "b1", en: "toy figures", vn: "Búp bê", syn: "figurines, playthings", ipa: "/dɒlz/" },
+        { w: "representing", lvl: "b2", en: "standing for, depicting", vn: "Đại diện, thể hiện", syn: "depicting, symbolizing", ipa: "/ˌrep.rɪˈzen.tɪŋ/" },
+        { w: "characters", lvl: "b2", en: "people in a story", vn: "Nhân vật", syn: "figures, roles", ipa: "/ˈkær.ək.təz/" },
+        { w: "contrasts", lvl: "b2", en: "differs sharply", vn: "Tương phản, trái ngược", syn: "differs, opposes", ipa: "/kənˈtrɑːsts/" },
+        { w: "sight", lvl: "b1", en: "ability to see, view", vn: "Tầm nhìn, cảnh tượng", syn: "vision, view", ipa: "/saɪt/" },
+        { w: "fundamental", lvl: "b2", en: "basic, essential", vn: "Cơ bản, nền tảng", syn: "essential, primary", ipa: "/ˌfʌn.dəˈmen.təl/" },
+        { w: "capacity", lvl: "b2", en: "ability to contain or do something", vn: "Năng lực, khả năng", syn: "capability, competence", ipa: "/kəˈpæs.ə.ti/" },
+        { w: "repercussions", lvl: "c1", en: "unintended consequences", vn: "Hậu quả gián tiếp", syn: "ramifications, fallout", ipa: "/ˌriː.pəˈkʌʃ.ənz/" },
+        { w: "regulate", lvl: "b2", en: "control or maintain", vn: "Điều chỉnh, kiểm soát", syn: "manage, control", ipa: "/ˈreɡ.jə.leɪt/" },
+        { w: "underpins", lvl: "b2", en: "supports from below", vn: "Củng cố, làm nền tảng", syn: "supports, bolsters", ipa: "/ˌʌn.dəˈpɪnz/" },
+        { w: "adaptable", lvl: "b2", en: "able to adjust to new conditions", vn: "Có thể thích nghi", syn: "flexible, versatile", ipa: "/əˈdæp.tə.bəl/" },
+        { w: "extolled", lvl: "c1", en: "praised highly", vn: "Ca ngợi", syn: "praised, lauded", ipa: "/ɪkˈstəʊld/" },
+        { w: "virtues", lvl: "c1", en: "good qualities or advantages", vn: "Đức tính, ưu điểm", syn: "merits, strengths", ipa: "/ˈvɜː.tʃuːz/" },
+        { w: "decline", lvl: "b2", en: "decrease or reduction", vn: "Sự suy giảm", syn: "drop, fall", ipa: "/dɪˈklaɪn/" },
+        { w: "scarce", lvl: "c1", en: "insufficient for demand", vn: "Khan hiếm", syn: "rare, limited", ipa: "/skeəs/" },
+        { w: "curtailed", lvl: "c1", en: "reduced or restricted", vn: "Cắt giảm, hạn chế", syn: "limited, shortened", ipa: "/kɜːˈteɪld/" },
+        { w: "perceptions", lvl: "b2", en: "ways of seeing/understanding", vn: "Nhận thức", syn: "views, impressions", ipa: "/pəˈsep.ʃənz/" },
+        { w: "implications", lvl: "c1", en: "possible effects or results", vn: "Hệ lụy, ý nghĩa", syn: "consequences, ramifications", ipa: "/ˌɪm.plɪˈkeɪ.ʃənz/" },
+        { w: "spontaneous", lvl: "c1", en: "unplanned, natural", vn: "Tự phát", syn: "impromptu, unforced", ipa: "/spɒnˈteɪ.ni.əs/" },
+        { w: "intervened", lvl: "b2", en: "became involved to alter outcome", vn: "Can thiệp", syn: "interfered, stepped in", ipa: "/ˌɪn.təˈviːnd/" },
+        { w: "facilitate", lvl: "c1", en: "make easier", vn: "Tạo điều kiện", syn: "enable, assist", ipa: "/fəˈsɪl.ɪ.teɪt/" },
+        { w: "neurodevelopmental", lvl: "c2", en: "relating to brain development", vn: "Phát triển thần kinh", syn: "brain-growth, neurological", ipa: "/ˌnjʊə.rəʊ.dɪˈvel.əp.men.təl/" },
+        { w: "stimulus", lvl: "b2", en: "something that provokes activity", vn: "Tác nhân kích thích", syn: "motivation, spur", ipa: "/ˈstɪm.jə.ləs/" },
+        { w: "instructional", lvl: "b2", en: "intended to teach", vn: "Mang tính hướng dẫn", syn: "educational, didactic", ipa: "/ɪnˈstrʌk.ʃən.əl/" },
+        { w: "controversy", lvl: "c1", en: "public disagreement", vn: "Tranh cãi", syn: "dispute, argument", ipa: "/ˈkɒn.trə.vɜː.si/" },
+        { w: "trivial", lvl: "b2", en: "unimportant, insignificant", vn: "Tầm thường", syn: "minor, petty", ipa: "/ˈtrɪv.i.əl/" },
+        // Newly added terms
+        { w: "bosses him around", lvl: "b2", en: "gives orders in an overbearing way", vn: "Sai khiến, bắt nạt", syn: "bullies, orders about", ipa: "phrase" },
+        { w: "settle down", lvl: "b2", en: "start to focus on something calmly", vn: "Ổn định, bắt đầu tập trung", syn: "calm down, get comfortable", ipa: "phrase" },
+        { w: "take turns", lvl: "b1", en: "alternate doing something", vn: "Lần lượt, thay phiên", syn: "alternate, share", ipa: "phrase" },
+        { w: "intellectual", lvl: "b2", en: "relating to the ability to think and understand", vn: "Trí tuệ", syn: "mental, cognitive", ipa: "/ˌɪn.təˈlek.tʃu.əl/" },
+        { w: "evidence", lvl: "b2", en: "facts or information indicating whether a belief is true", vn: "Bằng chứng", syn: "proof, data", ipa: "/ˈev.ɪ.dəns/" },
+        { w: "academic performance", lvl: "b2", en: "how well a student does in school", vn: "Thành tích học tập", syn: "scholastic achievement", ipa: "phrase" },
+        { w: "indicator", lvl: "b2", en: "a sign that shows the condition of something", vn: "Dấu hiệu, chỉ báo", syn: "signal, measure", ipa: "/ˈɪn.dɪ.keɪ.tər/" },
+        { w: "disorders", lvl: "c1", en: "conditions that disturb normal physical or mental functions", vn: "Rối loạn", syn: "illnesses, abnormalities", ipa: "/dɪsˈɔː.dəz/" },
+        { w: "autism", lvl: "c1", en: "neurodevelopmental condition affecting social interaction", vn: "Tự kỷ", syn: "autism spectrum disorder", ipa: "/ˈɔː.tɪ.zəm/" },
+        { w: "landscape", lvl: "b2", en: "the overall situation or environment", vn: "Bối cảnh, tổng thể", syn: "setting, terrain (figurative)", ipa: "/ˈlænd.skeɪp/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
